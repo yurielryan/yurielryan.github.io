@@ -17,7 +17,7 @@ I also think this human-AI symbiosis could manifest as a form of **Collective In
 
 --> 
 
-I am always looking to understand how information can become useful for learning. This curiousity stem from my first work in multimodal humor. I'm fascinated by the idea that some information (e.g., sarcasm, humor) is emergent, requiring a synergistic effect between multiple sources of information. This led me down the rabbit hole of information theory and using frameworks from this field to quantify task-relevant signals.
+I am trying to better understand how information can become useful for learning. This curiosity stem from my first work in multimodal humor. I'm fascinated by the idea that some information (e.g., sarcasm, humor) is emergent, requiring a synergistic effect between multiple sources. This led me down the rabbit hole of information theory and using frameworks from this field to quantify task-relevant signals.
 
 <figure markdown="1">
 
@@ -29,11 +29,10 @@ I am always looking to understand how information can become useful for learning
 # Current Works
 **[Ongoing]** Choosing whether to self-improve through the harness or the weights. I'm looking at how MDL could be used to select the optimal self-learning method for various tasks. This would be relevant to practioners and future directions in generalization for these self-improving systems.
 
-**[Ongoing]** Self-improving agents for social behavior. I'm thinking about how we can produce more reliable learning signals for RL on less verifiable tasks. This would be relevant to problems in social intelligence, style, preferences etc.
+**[Ongoing]** Self-improving agents for social behavior. I'm thinking about how we can produce more reliable learning signals for RL on less verifiable tasks. This would be relevant to problems in social intelligence, modelling styles, preferences etc.
 
 
 <!-- My [latest work](https://icml.cc/virtual/2026/poster/61360) utilizes the Partial Information Decomposition (PID) framework to analyze multimodal data. This allows me to derive insights from how modalities interact --- redundant interactions (overlapping information), unique interactions (exclusive information), synergistic interactions (emergent information) --- to produce task-relevant information. I then operationalize these insights to systematically tune these interactions in instruction datasets. In doing so, I showed that carefully increasing redundant interactions could train vision language models that are more robust to hallucinations and ambiguous modalities. -->
-
 
 
 # Longer-term Interests
@@ -83,9 +82,9 @@ You can also find the updated articles on [my Google Scholar]({{ site.author.goo
 ---
 
 ## Intrigued but Unavailable
-I'm always intrigued by the potential of AI and the impact it can have in a variety of topics. Below is a list of projects that I wanted to explore, but am currently unable to due to existing commitments. These projects are my "hear me out" ideas. If you are interested in collaborating for any of these, please do reach out :)
+I'm intrigued by the potential of AI and the impact it can have in a variety of topics. Below is a list of projects that I had thought about exploring, but I'm currently unable to due to existing commitments. These projects are my "hear me out" ideas. If you are interested in collaborating for any of these, please do reach out :)
 
-**Modelling social communication as a lossy channel.** Social intelligence is challenging because "decoding" the true state from observations can be very lossy (e.g., misunderstanding the intent, ambiguous information). I was thinking along ideas of modelling agent to agent communication (even through latent space) as a lossy channel.  
+**Modelling social communication as a lossy channel.** Social intelligence is challenging because "decoding" the true state from observations can be very lossy/noisy (e.g., misunderstanding the intent, ambiguous information). I was thinking along ideas of modelling agent to agent communication (including latent space) as a lossy channel.  
 
 ![Diagram of social inference as a lossy channel: a sad person (internal state Z) shows a smiling face ("I'm fine", observed behavior X), and a perceiver decodes the observed state as Z-hat, incorrectly reading them as fine.](/images/lossy_humans.jpg)
 
