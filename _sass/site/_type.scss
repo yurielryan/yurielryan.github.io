@@ -465,6 +465,25 @@ blockquote p:last-child {
   margin-bottom: 0;
 }
 
+// Research-question callout: a blockquote tagged `{: .rq}` on the line after it.
+blockquote.rq {
+  padding-left: 1.125rem;
+  border-left: 2px solid var(--accent);
+  font-style: normal;
+  font-size: var(--t-lead);
+  color: var(--ink);
+}
+
+blockquote.rq::before {
+  content: "RQ";
+  display: block;
+  margin-bottom: var(--s-1);
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
 .prose img {
   display: block;
   max-width: 100%;

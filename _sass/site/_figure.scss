@@ -12,20 +12,23 @@
 // selector here reaches through a possible .lightbox__trigger: the descendant
 // :has() and the img-only rules hold with the script on or off.
 
-.page--research .prose img[src*="lossy_humans"],
-.lightbox__img[src*="lossy_humans"] {
+// Every Research figure that takes this treatment, matched by file name.
+$fig: ':is([src*="lossy_humans"], [src*="sop_figure"])';
+
+.page--research .prose img#{$fig},
+.lightbox__img#{$fig} {
   mix-blend-mode: multiply;
   border-radius: 0;
   margin: 1.5rem 0;
 }
 
-.lightbox__img[src*="lossy_humans"] {
+.lightbox__img#{$fig} {
   margin: 0;
 }
 
 @mixin figure-dark {
-  .page--research .prose img[src*="lossy_humans"],
-  .lightbox__img[src*="lossy_humans"] {
+  .page--research .prose img#{$fig},
+  .lightbox__img#{$fig} {
     filter: invert(0.92) hue-rotate(180deg);
     mix-blend-mode: lighten;
   }
@@ -42,7 +45,7 @@
 }
 
 @media print {
-  .page--research .prose img[src*="lossy_humans"] {
+  .page--research .prose img#{$fig} {
     filter: none;
     mix-blend-mode: normal;
   }
@@ -50,15 +53,24 @@
 
 // The figure's paragraph: `<p><img></p>` is the only image-only paragraph on
 // the page (the img may sit one .lightbox__trigger deep).
-.page--research .prose p:has(img[src*="lossy_humans"]) {
+.page--research .prose p:has(img#{$fig}) {
   margin: 0 0 1.1rem;
+}
+
+// Captioned: the figcaption sets the gap, not the image paragraph.
+.page--research .prose figure p:has(img#{$fig}) {
+  margin-bottom: 0;
+}
+
+.page--research .prose figure img#{$fig} {
+  margin: 0;
 }
 
 // Phones: pan a strip instead of squinting at a thumbnail. The container
 // bleeds to the viewport edges like `pre`; no hint text. The trigger takes the
 // same fixed width as the image, so the button never clips the strip.
 @media (max-width: 47.99em) {
-  .page--research .prose p:has(img[src*="lossy_humans"]) {
+  .page--research .prose p:has(img#{$fig}) {
     margin-inline: calc(-1 * var(--pad));
     padding-inline: var(--pad);
     overflow-x: auto;
@@ -67,8 +79,8 @@
     -webkit-overflow-scrolling: touch;
   }
 
-  .page--research .prose img[src*="lossy_humans"],
-  .page--research .prose .lightbox__trigger:has(img[src*="lossy_humans"]) {
+  .page--research .prose img#{$fig},
+  .page--research .prose .lightbox__trigger:has(img#{$fig}) {
     width: 56rem;
     max-width: none;
   }

@@ -18,7 +18,7 @@ The site is at <http://localhost:4000/>. Changes to `_config.yml` are not picked
 Content, all Markdown with front matter:
 
 - `_pages/about.md` is the home page (`permalink: /`); the Updates table lives in it
-- `_pages/publications.md` (`/research/`), `_pages/cv.md` (`/cv/`) and the other pages in `_pages/`
+- `_pages/research.md` (`/research/`), `_pages/cv.md` (`/cv/`) and the other pages in `_pages/`
 - `_publications/`, `_portfolio/`, `_posts/`, `_service/`, `_teaching/`: one file per entry
 - `_data/navigation.yml`: the masthead links
 - `files/` (the resume PDF) and `images/`
