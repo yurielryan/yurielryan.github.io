@@ -91,6 +91,15 @@
   text-decoration-color: var(--accent);
 }
 
+// 360px phones: at the 1rem gap the five links need 321px of the 320px
+// column and the last one drops to a row of its own. A tighter gap keeps them
+// on one line; the links' own padding still gives each a 36px target.
+@media (max-width: 23.4375em) {
+  .nav ul {
+    column-gap: 0.75rem;
+  }
+}
+
 @media (min-width: 48em) {
   .masthead {
     position: sticky;

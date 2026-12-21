@@ -20,6 +20,13 @@ h3 + .pub {
   padding-top: 0.75rem;
 }
 
+// The last entry before a heading (a numbered section, or the next group of
+// papers) drops its bottom padding, so the heading's own margin sets the gap,
+// as it does after a paragraph. .prose outranks the CV density rule below.
+.prose .pub:has(+ :is(h1, h2, h3)) {
+  padding-bottom: 0;
+}
+
 // Phone: the label is one mono line, `2026 · ICML`.
 .pub__label {
   font: 400 var(--t-meta) / 1.5 var(--mono);

@@ -71,6 +71,39 @@
   min-width: 1.5rem;
 }
 
+// Phones: the two lists flow as one. Kept apart, the first list wraps on its
+// own and strands its last link ("X") on a line while the second list starts
+// another; merged, the links fill each line before the next begins. The lists
+// become `display: contents`, so their items sit in this box, which takes over
+// the list's hanging gutter and clip (see .contact below).
+@media (max-width: 47.99em) {
+  .byline__contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    margin-left: -1.5rem;
+    clip-path: inset(-0.5rem -0.5rem -0.5rem 1.0625rem);
+  }
+
+  .byline__contact .contact {
+    display: contents;
+  }
+
+  // Mid-line, the one-glyph link's min-width (above) would open a gap after
+  // it. Drop it here and widen the target instead: an out-of-flow box reaching
+  // 0.5rem into the gutter on each side, which moves no text.
+  .byline__contact .contact a {
+    min-width: 0;
+    position: relative;
+  }
+
+  .byline__contact .contact a::after {
+    content: "";
+    position: absolute;
+    inset: 0 -0.5rem;
+  }
+}
+
 @media (min-width: 48em) {
   .byline {
     grid-template-columns: 7rem 1fr;

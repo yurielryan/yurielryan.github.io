@@ -1,0 +1,32 @@
+# Relevant courses for /cv/, rendered by _includes/courses.html as a table
+# inside a closed <details>, after the Education entries. The fold's label
+# counts the entries here, so adding a row updates "Relevant courses (N)".
+#
+# Schema
+#   - name:  required. Course code and title as it reads on the page.
+#     grade: required. Short text, e.g. "A" or "Exchange"; set in mono in a
+#            narrow right-hand column (_tables.scss).
+#
+# Plain text, no kramdown: write the real characters (en dash –, curly
+# apostrophe ’) and no markdown or HTML.
+
+- name: "51.511 Multimodal Generative AI – Postgraduate"
+  grade: "A"
+- name: "99.512 Mathematics for AI – Postgraduate"
+  grade: "A"
+- name: "51.504 Machine Learning – Postgraduate"
+  grade: "A"
+- name: "50.050 Advanced Algorithms (Formerly Discrete Mathematics and Algorithm Design)"
+  grade: "A"
+- name: "50.035 Computer Vision"
+  grade: "A"
+- name: "50.007 Machine Learning - Undergraduate"
+  grade: "A"
+- name: "01.117 Brain-Inspired Computing and it’s Applications"
+  grade: "A"
+- name: "CS-E4890 Deep Learning"
+  grade: "Exchange"
+- name: "ELEC-E5550 Statistical Natural Language Processing"
+  grade: "Exchange"
+- name: "CS-E4800 Artificial Intelligence"
+  grade: "Exchange"

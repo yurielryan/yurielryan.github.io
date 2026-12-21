@@ -1,24 +1,38 @@
 // Tables that carry page-specific transforms (plan §4.7, §4.8). Generic table
 // rules (serif --t-small, mono header with a strong rule, hairline rows, no
 // vertical borders, no fills) live in _type; this partial only adds the
-// Courses column widths on /cv/. The Updates dated list on / moved to
-// _updates.scss with the rest of that feature (data, include, styles).
+// Courses table on /cv/. The Updates dated list on / moved to _updates.scss
+// with the rest of that feature (data, include, styles).
 
 // ---------------------------------------------------------------------------
-// Courses table (CV). A real table at every width: header mono --t-micro with
-// the strong rule, course cells serif --t-small, Grade column mono --t-meta.
-.page--cv .prose table {
-  margin: 1.5rem 0 2.5rem;
+// Courses table (CV), inside the Courses fold (_includes/courses.html; the
+// summary is styled in _cvpage). A real table at every width: header mono
+// --t-micro with the strong rule, course cells serif --t-small, Grade column
+// mono --t-meta. It hangs at the titles' edge like a role body, and the fold's
+// own hairline closes it, so the last row drops its rule rather than doubling
+// it.
+.page--cv .prose .courses__table {
+  width: calc(100% - 1.25rem);
+  margin: 0 0 0 1.25rem;
 }
 
-.page--cv .prose th:last-child,
-.page--cv .prose td:last-child {
+.page--cv .courses__table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.page--cv .courses__table th:last-child,
+.page--cv .courses__table td:last-child {
   width: 6rem;
   padding-right: 0;
 }
 
-.page--cv .prose td:last-child {
+.page--cv .courses__table td:last-child {
   font: 400 var(--t-meta) / 1.5 var(--mono);
   font-variant-numeric: lining-nums tabular-nums;
-  padding-top: calc(0.6rem + 0.1em);
+}
+
+// The grade is a smaller mono face than the course name: baseline alignment
+// sets it on the name's first line in every row, wrapped or not.
+.page--cv .courses__table td {
+  vertical-align: baseline;
 }

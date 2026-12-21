@@ -23,7 +23,7 @@ I am trying to better understand how information can become useful for learning.
 
 ![Overview diagram titled "What information is useful for learning?".](/images/sop_figure_v2.svg)
 
-<figcaption> This figure outlines what I understand about self-improving agents, and how information theory can be useful --- in addressing the open problems --- for learning (eliciting and teaching new capabilities) in this setting.</figcaption>
+<figcaption markdown="span">This figure outlines what I understand about self-improving agents, and how information theory can be useful --- in addressing the open problems --- for learning (eliciting and teaching new capabilities) in this setting.</figcaption>
 </figure>
 
 # Current Works
@@ -45,9 +45,6 @@ As an extension of my motivations (see above), I am quite curious on how agents 
 <!-- Building on the insights from my current work at NUS, I would utilize prequential MDL to characterize when improvements reflect elicitation or acquisition of new capabilities (Donoway et al., [2025] (https://papers.nips.cc/paper_files/paper/2025/hash/dd16e008534dc52fab72fdedad069d5c-Abstract-Conference.html), [2026](https://proceedings.mlr.press/v306/donoway26a.html)) -->
 
 During my PhD, I hope to see my work as a series of projects under this long-term interest.
-
-
----
 
 # Selected Publications
 
@@ -78,10 +75,7 @@ You can also find the updated articles on [my Google Scholar]({{ site.author.goo
 
 {% include copy-bibtex.html %}
 
-
----
-
-## Intrigued but Unavailable
+# Intrigued but Unavailable
 I'm intrigued by the potential of AI and the impact it can have in a variety of topics. Below is a list of projects that I had thought about exploring, but I'm currently unable to due to existing commitments. These projects are my "hear me out" ideas. If you are interested in collaborating for any of these, please do reach out :)
 
 **Modelling social communication as a lossy channel.** Social intelligence is challenging because "decoding" the true state from observations can be very lossy/noisy (e.g., misunderstanding the intent, ambiguous information). I was thinking along ideas of modelling agent to agent communication (including latent space) as a lossy channel.  

@@ -1,0 +1,37 @@
+{%- comment -%}
+  Education (/cv/). One .degree per entry in _data/education.yml, in file
+  order. The head is built like a Work Experience role's summary: the title in
+  the role-title face and the dates in the role-dates mono, right-aligned from
+  48em and under the title on phones, so both sections share one left edge for
+  titles and one right edge for dates. The institution and the bullets follow
+  at the same indent as a role's body.
+
+  Unlike the roles nothing here folds: the entries are short, so they are
+  always open and carry no "+" marker. The marker column is kept, empty, only
+  so the titles line up with the role titles.
+
+  The title is an <h3> with no id on purpose: _includes/toc_auto.html lists
+  only headings that carry one, so the degrees stay out of the Contents rail.
+
+  Bullets pass through markdownify, for **bold**, with the wrapping <p>
+  stripped. Emitted as one HTML block with no blank line inside, for the same
+  reason as experience.html: a blank line would let kramdown close the raw
+  block and reopen a paragraph mid-entry.
+{%- endcomment -%}
+<div class="degrees">
+{%- for degree in site.data.education %}
+<div class="degree">
+<div class="degree__head"><h3 class="degree__title">{{ degree.title }}{% if degree.note %} <span class="degree__note">{{ degree.note }}</span>{% endif %}</h3><span class="degree__dates">{{ degree.dates }}</span></div>
+<div class="degree__body">
+<p class="degree__institution">{{ degree.institution }}</p>
+{%- if degree.bullets %}
+<ul>
+{%- for bullet in degree.bullets %}
+<li>{{ bullet | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+{%- endfor %}
+</ul>
+{%- endif %}
+</div>
+</div>
+{%- endfor %}
+</div>

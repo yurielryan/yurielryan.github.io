@@ -1,22 +1,27 @@
-/* yurielryan.com — /cv/ only (PLAN §5). The Work Experience roles are native
-   <details> (_includes/experience.html); this adds the two things markup alone
-   cannot do: one Expand all / Collapse all control, and a printed résumé that
-   shows every role whatever the reader had open.
+/* yurielryan.com — /cv/ only (PLAN §5). The Work Experience roles and the
+   Courses fold are native <details> (_includes/experience.html, courses.html);
+   this adds the two things markup alone cannot do: one Expand all / Collapse
+   all control for the roles, and a printed résumé that shows every role and
+   the courses whatever the reader had open.
 
    Deferred, dependency-free, ES5, same shape as site.js: no timers, no scroll
    listeners, no state outside the DOM. Loaded via the CV front matter's
    `scripts:` list, which _includes/scripts.html emits after site.js. If it
-   never runs, the control is hidden by .no-js and the roles still open. */
+   never runs, the control is hidden by .no-js and everything still opens. */
 (function () {
   'use strict';
 
   var wrap = document.querySelector('[data-roles]');
-  if (!wrap) return;
+  var roles = wrap ? [].slice.call(wrap.querySelectorAll('details.role')) : [];
 
-  var roles = [].slice.call(wrap.querySelectorAll('details.role'));
-  if (!roles.length) return;
+  /* Other folds the résumé must print open opt in with data-print-open (the
+     Courses table). They are not part of Expand all, which speaks for the
+     roles only. */
+  var folds = [].slice.call(document.querySelectorAll('details[data-print-open]'));
+  var printed = roles.concat(folds);
+  if (!printed.length) return;
 
-  var btn = wrap.querySelector('[data-roles-toggle]');
+  var btn = roles.length ? wrap.querySelector('[data-roles-toggle]') : null;
 
   function allOpen() {
     for (var i = 0; i < roles.length; i++) {
@@ -47,21 +52,22 @@
     label();
   }
 
-  /* ---- Print: every role open, then back exactly as the reader left it ---- */
+  /* ---- Print: every role and fold open, then back exactly as the reader
+     left them ---- */
   var saved = null;
 
   function openForPrint() {
     if (saved) return;
     saved = [];
-    for (var i = 0; i < roles.length; i++) {
-      saved.push(roles[i].open);
-      roles[i].open = true;
+    for (var i = 0; i < printed.length; i++) {
+      saved.push(printed[i].open);
+      printed[i].open = true;
     }
   }
 
   function restore() {
     if (!saved) return;
-    for (var i = 0; i < roles.length; i++) roles[i].open = saved[i];
+    for (var i = 0; i < printed.length; i++) printed[i].open = saved[i];
     saved = null;
     label();
   }

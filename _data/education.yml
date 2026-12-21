@@ -1,0 +1,48 @@
+# Education for /cv/ — one entry per programme, most recent first, rendered by
+# _includes/education.html. Every entry stays open: they are short, so unlike
+# the Work Experience roles there is no disclosure and no "+" marker.
+#
+# Schema
+#   - title:       required. The degree or programme, e.g. "M.Eng". Set in the
+#                  role-title face (serif, h3). Rendered as an <h3> WITHOUT an
+#                  id, so it never enters the Contents rail (toc_auto.html only
+#                  lists headings that carry one).
+#     note:        optional. Follows the title unemphasised, e.g. "(Research)".
+#     institution: required. Muted italic line under the head; a place, when
+#                  it matters, follows a comma: "Aalto University, Finland".
+#     dates:       required. Same format as _data/experience.yml:
+#                  "2021 September – 2025 May", year first, month spelled out,
+#                  en dash; "(expected)" after a range that has not ended.
+#     bullets:     optional list, one <li> each.
+#
+# title, note, institution and dates are plain text and reach the page as
+# written (no kramdown): write the real characters — en dash (–), curly
+# apostrophe (’) — and no markdown or HTML.
+#
+# Bullets DO pass through `markdownify` (the wrapping <p> is stripped), and
+# only so that **bold** works: bold renders in the accent colour, so keep it to
+# the few honours that should stand out. Write real characters here too.
+
+- title: "M.Eng"
+  note: "(Research)"
+  institution: "Singapore University of Technology and Design"
+  dates: "2025 September – 2026 September (expected)"
+  bullets:
+    - "Cumulative GPA: 5.00/5.00"
+    - "**AI Singapore Accelerated Masters Scholar** (2024 Sep – 2026 Sep)"
+    - "**DSO-AISG Research Award** (2025 Sep – 2026 Sep)"
+
+- title: "B.Eng"
+  note: "(Computer Science, Minor in AI)"
+  institution: "Singapore University of Technology and Design"
+  dates: "2021 September – 2025 May"
+  bullets:
+    - "Cumulative GPA: 4.70/5.00, **Honors with Highest Distinction**"
+    - "SUTD Undergraduate Merit Scholar (2021 Sep – 2024 Aug)"
+
+- title: "Global Exchange Program"
+  institution: "Aalto University, Finland"
+  dates: "2024 January – 2025 June"
+  bullets:
+    - "Awarded the KKH Global Exchange Award (2024 Spring)"
+    - "Exchange Student under Aalto University’s School of Science"

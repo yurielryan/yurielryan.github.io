@@ -8,6 +8,8 @@
 
 {% comment %} Blank page titles (Research, CV set title: "") fall back to the matching navigation label. {% endcomment %}
 {% assign seo_page_title = page.title %}
+{% comment %} The home page is titled by the site's name alone, not by its front-matter label ("About Me"). {% endcomment %}
+{% if page.url == "/" %}{% assign seo_page_title = "" %}{% endif %}
 {% if seo_page_title == nil or seo_page_title == "" %}
   {% for link in site.data.navigation.main %}
     {% if link.url == page.url %}{% assign seo_page_title = link.title %}{% endif %}

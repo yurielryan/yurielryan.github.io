@@ -21,7 +21,7 @@ layout: default
     {% if page.title and page.title != "" %}
       <header class="page__header">
         <h1 class="page__title{% if page.url == "/" %} sr-only{% endif %}" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>
-        {% comment %} Mono meta line from existing fields only (§3.7–3.9). A later agent may refine per collection. {% endcomment %}
+        {% comment %} Mono meta line from existing fields only (§3.7–3.9). Teaching and portfolio dates carry placeholder months and days, so they print the year alone (datetime "YYYY", as in archive-single.html); service events and posts keep the ISO day. {% endcomment %}
         {% if page.collection == "publications" %}
           {% if page.authors %}
             {% assign page_authors = page.authors | replace: 'Yuriel Wang Jun Long Ryan', '<strong>Yuriel Wang Jun Long Ryan</strong>' | replace: 'Yuriel Ryan', '<strong>Yuriel Ryan</strong>' %}
@@ -32,7 +32,9 @@ layout: default
             <p class="page__venue"><i>{{ page.venue }}</i>{% if page.date %}, <span class="year">{{ page.date | date: "%Y" }}</span>{% endif %}</p>
           {% endif %}
         {% elsif page.collection == "teaching" %}
-          <p class="page__meta">{% if page.type %}{{ page.type }} &middot; {% endif %}{% if page.venue %}{{ page.venue }} &middot; {% endif %}{% if page.date %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y" }}</time>{% endif %}</p>
+          <p class="page__meta">{% if page.type %}{{ page.type }} &middot; {% endif %}{% if page.venue %}{{ page.venue }} &middot; {% endif %}{% if page.date %}<time datetime="{{ page.date | date: "%Y" }}">{{ page.date | date: "%Y" }}</time>{% endif %}</p>
+        {% elsif page.collection == "portfolio" %}
+          {% if page.date %}<p class="page__meta"><time datetime="{{ page.date | date: "%Y" }}">{{ page.date | date: "%Y" }}</time></p>{% endif %}
         {% elsif page.collection == "service" %}
           <p class="page__meta">{% if page.type %}{{ page.type }} &middot; {% endif %}{% if page.date %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>{% endif %}</p>
         {% elsif page.date and page.url != "/" %}

@@ -27,6 +27,8 @@
   .colophon .contact,
   .channel,
   .roles__toggle,
+  .cv-pdf,
+  .pub__actions,
   .skip-link {
     display: none !important;
   }
@@ -67,44 +69,104 @@
     break-after: avoid;
   }
 
-  // /cv/ Work Experience: the roles are <details> (_includes/experience.html).
+  // /cv/ Education, Courses and Work Experience. The roles and the Courses
+  // fold are <details> (_includes/experience.html, courses.html):
   // assets/js/cv.js opens every one on beforeprint and puts them back after,
-  // so the printed resume never depends on what the reader had open; the
-  // disclosure apparatus itself is screen-only and the page keeps its flush
-  // left edge. These rules carry one extra class because _print is imported
-  // before _cvpage and would otherwise lose the cascade on equal specificity.
-  .page--cv .roles .role {
+  // so the printed resume never depends on what the reader had open. The
+  // disclosure apparatus is screen-only, and the page keeps its flush left
+  // edge: the marker column that hangs titles on screen collapses to nothing.
+  // These rules carry one extra class because _print is imported before
+  // _cvpage and _tables and would otherwise lose on equal specificity
+  // (:first-of-type: _cvpage's top rule on the first role has the same).
+  .page--cv .roles .role,
+  .page--cv .roles .role:first-of-type,
+  .page--cv .degrees .degree {
     border: 0;
+  }
+
+  // A degree is a few lines and stays whole. A role may run to half a page,
+  // and kept whole it left the page before it a third empty: it breaks
+  // between bullets instead, its head kept with its first lines.
+  .page--cv .degrees .degree {
     break-inside: avoid;
   }
 
-  .page--cv .roles .role__summary {
+  .page--cv .prose li {
+    break-inside: avoid;
+  }
+
+  .page--cv .roles .role__summary,
+  .page--cv .degrees .degree__head {
     grid-template-columns: 0 minmax(0, 1fr) auto;
     min-height: 0;
-    padding: 0.35rem 0;
+    padding: 0.35rem 0 0;
     cursor: auto;
   }
 
-  // No "+" / en dash on paper: the marker is an affordance, not content.
-  .page--cv .roles .role__summary::before {
-    content: none;
+  .page--cv .roles .role__summary {
+    padding-bottom: 0.35rem;
+    break-after: avoid;
   }
 
-  .page--cv .roles .role__dates {
+  // No "+" / en dash on paper: the marker is an affordance, not content.
+  // display, not content: `.role[open] … ::before` sets content with more
+  // specificity than any rule here, and an open role is the printed case.
+  .page--cv .roles .role__summary::before,
+  .page--cv .prose .courses__summary::before {
+    display: none;
+  }
+
+  .page--cv .roles .role__dates,
+  .page--cv .degrees .degree__dates {
     grid-column: 3;
     grid-row: 1;
     padding-left: 1rem;
     text-align: right;
   }
 
-  .page--cv .roles .role__body {
+  .page--cv .roles .role__body,
+  .page--cv .degrees .degree__body {
     padding-left: 0;
   }
 
-  // Chrome 131+: reveal a role that is still closed at print time (printing
-  // from a context that never fires beforeprint, or with cv.js absent).
-  // Dropped whole by engines that do not know the pseudo-element.
+  // A project head stays with its first bullets.
+  .page--cv .roles .role__project {
+    break-after: avoid;
+  }
+
+  // The fold's label stays as the table's caption and travels with its first
+  // rows; the table's indent goes with the marker. The fold's own rule still
+  // closes the table.
+  .page--cv .prose .courses__summary {
+    min-height: 0;
+    padding: 1rem 0 0.35rem;
+    cursor: auto;
+    break-after: avoid;
+  }
+
+  // Kept whole, the ten rows moved to a page of their own and left most of
+  // the one before empty. The table splits between rows, and the browser
+  // repeats its header on the next page.
+  .page--cv .prose .courses .courses__table {
+    width: 100%;
+    margin-left: 0;
+    break-inside: auto;
+  }
+
+  .page--cv .prose .courses__table tr {
+    break-inside: avoid;
+  }
+
+  // Chrome 131+: reveal a role or the Courses fold that is still closed at
+  // print time (printing from a context that never fires beforeprint, or with
+  // cv.js absent). Dropped whole by engines that do not know the
+  // pseudo-element; the Courses label still prints there, with its count.
   .page--cv .roles .role::details-content {
+    content-visibility: visible;
+    block-size: auto;
+  }
+
+  .page--cv .prose .courses::details-content {
     content-visibility: visible;
     block-size: auto;
   }

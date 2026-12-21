@@ -1,0 +1,30 @@
+{%- comment -%}
+  Relevant courses (/cv/), from _data/courses.yml: a real table inside a native
+  <details>, closed by default, placed after the Education entries. Open, the
+  ten rows took a full screen above Work Experience; shut, they cost one line,
+  and the label says how many rows it holds. The summary is the fold idiom of
+  .updates__more: a mono "+" that becomes an en dash when open.
+
+  Opening it needs no JavaScript. For print, assets/js/cv.js opens every
+  [data-print-open] <details> on beforeprint, and _print.scss adds the
+  ::details-content fallback, so the printed résumé always lists the courses.
+
+  The header says "Course" rather than repeating the label above it. One HTML
+  block with no blank line inside, as in experience.html.
+{%- endcomment -%}
+{%- assign courses = site.data.courses -%}
+{%- if courses and courses.size > 0 %}
+<details class="courses" data-print-open>
+<summary class="courses__summary"><span class="courses__label">Relevant courses ({{ courses.size }})</span></summary>
+<table class="courses__table">
+<thead>
+<tr><th>Course</th><th>Grade</th></tr>
+</thead>
+<tbody>
+{%- for course in courses %}
+<tr><td>{{ course.name }}</td><td>{{ course.grade }}</td></tr>
+{%- endfor %}
+</tbody>
+</table>
+</details>
+{%- endif %}

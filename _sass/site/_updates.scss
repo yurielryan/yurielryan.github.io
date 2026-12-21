@@ -76,6 +76,14 @@
   color: var(--accent);
 }
 
+// Which is why bold in a row stays in ink. Prose rubricates its emphasis
+// (_type.scss), but here every row bolds a venue next to an underlined title,
+// and five red phrases in a column read as five links.
+.updates__table strong,
+.updates__table b {
+  color: var(--ink);
+}
+
 .updates__table td:last-child {
   font-size: 1rem;
   line-height: 1.55;

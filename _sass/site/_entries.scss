@@ -5,10 +5,11 @@
 // and nothing sits between a heading and its first entry.
 //
 //   article.entry                 ≥ 64em: grid 5.5rem 1fr, gap 1rem (same hanging
-//     time.entry__label           label as article.pub, §4.6); below: label above title
+//     time.entry__label           label as article.pub, §4.6); below: label above title.
+//                                 ISO day, or the year alone for Projects and Teaching
 //     div.entry__body
 //       h3.entry__title > a       Newsreader 500 --t-h3, no underline at rest
-//       p.entry__meta             mono --t-meta muted (teaching: type · venue; service: type)
+//       p.entry__meta             mono --t-meta muted (teaching only: type · venue)
 //       div.entry__excerpt        --t-small serif; authored bracket links after a <br> in mono
 
 .entry {

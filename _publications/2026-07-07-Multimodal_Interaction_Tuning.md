@@ -11,6 +11,7 @@ venue: '43rd Proceedings of the International Conference on Machine Learning, Se
 authors: 'Yuriel Ryan, Ip Hei Man, Adriel Kuek, Paul Pu Liang, Roy Ka-Wei Lee'
 authors_note: 
 paperurl: 'https://icml.cc/virtual/2026/poster/61360'
+codeurl: 'https://github.com/yurielryan/Multimodal-Interaction-Tuning'
 citation: |
   @inproceedings{ryan2026selfcaptioning,
       title = "Self-Captioning Multimodal Interaction Tuning: Amplifying Exploitable Redundancies for Robust Vision Language Models",

@@ -2,20 +2,20 @@
   Citation block for publication detail pages (PLAN §4.11, §3.7, decision 14).
   Rendered by single.html inside .prose after the abstract. The BibTeX label and
   pre appear only when page.citation is non-blank and not "TBA"; the actions
-  line (Copy BibTeX · Paper · Slides · BibTeX file) renders whenever any of
-  those exist, so the workshop paper shows only "Paper". Copy uses the shared
-  [data-copy] handler in site.js.
+  line (Copy BibTeX · Paper · Code · Slides · BibTeX file) renders whenever any
+  of those exist, so the ICML workshop paper shows only "Paper". Copy uses the
+  shared [data-copy] handler in site.js.
 {% endcomment %}
 {% assign cit = page.citation | default: "" | strip %}
 {% assign cit_dc = cit | downcase %}
 {% if cit_dc == "tba" %}{% assign cit = "" %}{% endif %}
 {% assign cit_id = page.url | slugify | prepend: "bib-" %}
-{% if cit != "" or page.paperurl or page.slidesurl or page.bibtexurl %}
+{% if cit != "" or page.paperurl or page.codeurl or page.slidesurl or page.bibtexurl %}
 <section class="citation">
 {% if cit != "" %}
 <h2 class="citation__label">BibTeX</h2>
 <pre id="{{ cit_id }}" class="citation-bibtex">{{ cit | escape }}</pre>
 {% endif %}
-<p class="pub__actions">{% if cit != "" %}<button type="button" data-copy data-copy-target="{{ cit_id }}">Copy BibTeX</button> {% endif %}{% if page.paperurl %}<a href="{{ page.paperurl }}" target="_blank" rel="noopener">Paper<span class="sr-only"> (opens in a new tab)</span></a>{% endif %}{% if page.slidesurl %} <a href="{{ page.slidesurl }}" target="_blank" rel="noopener">Slides<span class="sr-only"> (opens in a new tab)</span></a>{% endif %}{% if page.bibtexurl %} <a href="{{ page.bibtexurl }}" target="_blank" rel="noopener">BibTeX file<span class="sr-only"> (opens in a new tab)</span></a>{% endif %}</p>
+<p class="pub__actions">{% if cit != "" %}<button type="button" data-copy data-copy-target="{{ cit_id }}">Copy BibTeX</button> {% endif %}{% if page.paperurl %}<a href="{{ page.paperurl }}" target="_blank" rel="noopener">Paper<span class="sr-only"> (opens in a new tab)</span></a>{% endif %}{% if page.codeurl %} <a href="{{ page.codeurl }}" target="_blank" rel="noopener">Code<span class="sr-only"> (opens in a new tab)</span></a>{% endif %}{% if page.slidesurl %} <a href="{{ page.slidesurl }}" target="_blank" rel="noopener">Slides<span class="sr-only"> (opens in a new tab)</span></a>{% endif %}{% if page.bibtexurl %} <a href="{{ page.bibtexurl }}" target="_blank" rel="noopener">BibTeX file<span class="sr-only"> (opens in a new tab)</span></a>{% endif %}</p>
 </section>
 {% endif %}

@@ -1,5 +1,5 @@
 ---
-title: "Balance Human Agency & AI Assistance in the Tussle for the ``Right'' to Choose, Own, Work, and Learn"
+title: "Balance Human Agency & AI Assistance in the Tussle for the “Right” to Choose, Own, Work, and Learn"
 collection: publications
 category: workshops
 permalink: /publication/2026-05-01-balance-human-agency-and-ai

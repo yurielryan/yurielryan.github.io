@@ -18,8 +18,8 @@ The second segment of this session involved a lot of vibe coding, to which I let
 ### What I found value in:
 More importantly, I was able to **connect youths to different opportunities and/or things that they might be interested in** (e.g. one guy became really interested in physics-informed machine learning after an extended conversation about the different variants of machine learning); This is a very important cause to me, one that I hope to continue to assist others in realizing their interests!
 
-<!-- ![June Monthly Meetup](../images/syai_monthly_meetup.png) -->
-<img src="../images/syai_monthly_meetup.png" alt="Group photo of the forty-odd participants at the Singapore Youth AI June monthly meet-up." width="960" height="1200" loading="lazy" decoding="async"/>
+<!-- ![June Monthly Meetup](../images/syai_monthly_meetup.jpg) -->
+<img src="../images/syai_monthly_meetup.jpg" alt="Poster for the SG Youth AI and youthtech.sg June Monthly AI Meetup on vibe coding, with a group photo of the participants." width="960" height="1200" loading="lazy" decoding="async"/>
 
 P.S. I'm wearing the orange shirt in the front row :)
 

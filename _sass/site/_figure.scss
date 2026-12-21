@@ -26,6 +26,12 @@ $fig: ':is([src*="lossy_humans"], [src*="sop_figure"])';
   margin: 0;
 }
 
+// Once site.js wraps the image, the trigger carries the figure's 1.5rem. The
+// image inside must not add its own, or the gap above and below doubles.
+.page--research .prose .lightbox__trigger > img#{$fig} {
+  margin: 0;
+}
+
 @mixin figure-dark {
   .page--research .prose img#{$fig},
   .lightbox__img#{$fig} {
@@ -83,6 +89,20 @@ $fig: ':is([src*="lossy_humans"], [src*="sop_figure"])';
   .page--research .prose .lightbox__trigger:has(img#{$fig}) {
     width: 56rem;
     max-width: none;
+  }
+
+  // A scroll container keeps its children's margins inside it, where they
+  // add to its own instead of collapsing with them as on desktop. So the
+  // image's 1.5rem (or its trigger's) moves out to the paragraph. A bare image
+  // in a figure has none, and its paragraph keeps the figcaption's gap.
+  .page--research .prose p:has(> img#{$fig}),
+  .page--research .prose p:has(> .lightbox__trigger > img#{$fig}) {
+    margin-block: 1.5rem;
+  }
+
+  .page--research .prose p:has(img#{$fig}) > img,
+  .page--research .prose p:has(img#{$fig}) > .lightbox__trigger {
+    margin-block: 0;
   }
 }
 

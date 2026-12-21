@@ -23,3 +23,6 @@ package-lock.json
 
 # Internal design notes, kept locally
 DESIGN.md
+
+# Local session notes (handoffs)
+tmp/

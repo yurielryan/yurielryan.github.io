@@ -5,7 +5,8 @@ layout: default
 {% include base_path %}
 {% comment %}
   Archive page (PLAN §3.2–3.6): same shell as single. h1.page__title only when
-  page.title is non-blank (Research and CV set title: ""), Contents rail and
+  page.title is non-blank (Research and CV set title: "" and get an sr-only
+  h1 from their navigation label instead), Contents rail and
   inline <details> when toc: true, content wrapped in div.prose.
 {% endcomment %}
 
@@ -21,6 +22,9 @@ layout: default
       <header class="page__header">
         <h1 class="page__title">{{ page.title }}</h1>
       </header>
+    {% else %}
+      {% comment %} Untitled pages (Research, CV) still get a page heading for screen readers, named by their navigation label as in seo.html; nothing is drawn, as on "/". {% endcomment %}
+      {% for link in site.data.navigation.main %}{% if link.url == page.url %}<h1 class="sr-only">{{ link.title }}</h1>{% endif %}{% endfor %}
     {% endif %}
 
     {% if page.toc %}
